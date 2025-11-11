@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/layout :: head}"></head>
+<body class="min-h-screen flex flex-col bg-white text-slate-900">
+<header th:replace="~{layout/layout :: header}"></header>
+
+<main class="flex-1 pt-24 pb-32">
+    <section class="max-w-7xl mx-auto px-6 md:px-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+            <div>
+                <h1 class="text-3xl font-extrabold text-slate-900">[[${title}]]</h1>
+                <p class="text-slate-600">Catálogo completo de equipos biomédicos externos</p>
+            </div>
+            <div>
+                <a th:href="@{/equipos/nuevo}"
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-700 text-white font-semibold hover:bg-emerald-900 transition-colors">
+                    <i class="fa-solid fa-plus-circle"></i>Agregar Nuevo Equipo
+                </a>
+            </div>
+        </div>
+
+        <!-- Formulario de filtros -->
+        <form th:action="@{/equipos}" method="get" class="grid gap-3 md:grid-cols-5 mb-6">
+            <div>
+                <label for="serial" class="block text-sm font-medium text-slate-700">Serial</label>
+                <input id="serial" name="serial" th:value="${serial}"
+                       class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 focus:border-emerald-600 focus:ring-emerald-600"
+                       placeholder="SN123456">
+            </div>
+
+            <div>
+                <label for="marca" class="block text-sm font-medium text-slate-700">Marca</label>
+                <input id="marca" name="marca" th:value="${marca}"
+                       class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 focus:border-emerald-600 focus:ring-emerald-600"
+                       placeholder="Philips">
+            </div>
+
+            <div>
+                <label for="empresa" class="block text-sm font-medium text-slate-700">Empresa</label>
+                <input id="empresa" name="empresa" th:value="${empresa}"
+                       class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 focus:border-emerald-600 focus:ring-emerald-600"
+                       placeholder="TechMed">
+            </div>
+
+            <div>
+                <label for="activo" class="block text-sm font-medium text-slate-700">Estado</label>
+                <select id="activo" name="activo"
+                        class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 focus:border-emerald-600 focus:ring-emerald-600">
+                    <option value="">Todos</option>
+                    <option value="true" th:selected="${activo == true}">Activos</option>
+                    <option value="false" th:selected="${activo == false}">Inactivos</option>
+                </select>
+            </div>
+
+            <div class="flex items-end gap-2">
+                <button type="submit"
+                        class="w-full md:w-auto px-4 py-2 rounded-xl border-2 border-emerald-700 text-emerald-700 font-semibold hover:bg-emerald-50 transition-colors">
+                    Buscar
+                </button>
+                <a th:href="@{/equipos}"
+                   class="w-full md:w-auto px-4 py-2 rounded-xl border-2 border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition-colors">
+                    Limpiar
+                </a>
+            </div>
+        </form>
+
+        <!-- Tabla de equipos -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-lg">
+            <table class="min-w-full divide-y divide-slate-200">
+                <thead class="bg-emerald-50">
+                <tr class="text-left text-slate-700">
+                    <th class="px-4 py-3 text-sm font-semibold">Serial</th>
+                    <th class="px-4 py-3 text-sm font-semibold">Tipo</th>
+                    <th class="px-4 py-3 text-sm font-semibold">Marca/Modelo</th>
+                    <th class="px-4 py-3 text-sm font-semibold">Empresa</th>
+                    <th class="px-4 py-3 text-sm font-semibold">Contacto</th>
+                    <th class="px-4 py-3 text-sm font-semibold">Estado</th>
+                    <th class="px-4 py-3 text-sm font-semibold text-right">Acciones</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                <tr th:each="eq : ${equipos}" class="hover:bg-slate-50">
+                    <td class="px-4 py-3">
+                        <span class="font-mono text-sm font-semibold text-emerald-700" th:text="${eq.serial}"></span>
+                    </td>
+                    <td class="px-4 py-3">
+                        <span class="font-medium" th:text="${eq.tipo}"></span>
+                    </td>
+                    <td class="px-4 py-3">
+                        <div>
+                            <div th:text="${eq.marca}"></div>
+                            <div class="text-xs text-slate-500" th:text="${eq.modelo}"></div>
+                        </div>
+                    </td>
+                    <td class="px-4 py-3">
+                        <span th:text="${eq.empresaTercero}"></span>
+                    </td>
+                    <td class="px-4 py-3">
+                        <div class="text-sm">
+                            <div th:text="${eq.contacto}"></div>
+                            <div class="text-xs text-slate-500" th:text="${eq.telefonoContacto}"></div>
+                        </div>
+                    </td>
+                    <td class="px-4 py-3">
+                        <span th:if="${eq.activo}"
+                              class="inline-flex px-2 py-1 rounded-lg bg-green-100 text-green-800 text-xs font-semibold">
+                            <i class="fa-solid fa-check-circle mr-1"></i>Activo
+                        </span>
+                        <span th:unless="${eq.activo}"
+                              class="inline-flex px-2 py-1 rounded-lg bg-red-100 text-red-800 text-xs font-semibold">
+                            <i class="fa-solid fa-times-circle mr-1"></i>Inactivo
+                        </span>
+                    </td>
+                    <td class="px-4 py-3">
+                        <div class="flex items-center justify-end gap-2">
+                            <a th:href="@{/equipos/detalle/{id}(id=${eq.idEquipo})}"
+                               class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-600 text-white text-sm hover:bg-blue-700 transition-colors">
+                                <i class="fa-solid fa-eye"></i>Ver
+                            </a>
+                            <a th:href="@{/equipos/editar/{id}(id=${eq.idEquipo})}"
+                               class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-sm hover:bg-emerald-900 transition-colors">
+                                <i class="fa-solid fa-pen-to-square"></i>Editar
+                            </a>
+                            <a th:if="${eq.activo}" th:href="@{/equipos/desactivar/{id}(id=${eq.idEquipo})}"
+                               class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-red-600 text-white text-sm hover:bg-red-700 transition-colors"
+                               onclick="return confirm('¿Desactivar este equipo?')">
+                                <i class="fa-solid fa-ban"></i>
+                            </a>
+                            <a th:unless="${eq.activo}" th:href="@{/equipos/activar/{id}(id=${eq.idEquipo})}"
+                               class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-green-600 text-white text-sm hover:bg-green-700 transition-colors">
+                                <i class="fa-solid fa-check"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(equipos)}">
+                    <td colspan="7" class="px-4 py-6 text-center text-slate-500">
+                        No se encontraron equipos. Intenta con otros filtros
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{layout/layout :: footer}"></footer>
+</body>
+</html>

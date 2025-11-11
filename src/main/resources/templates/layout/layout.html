@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Hospital San Rafael - Control de Equipos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="h-screen w-screen">
+<header th:fragment="header">
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16">
+            <div class="flex items-center justify-between h-full">
+                <a th:href="@{/}" class="flex items-center gap-3">
+                    <i class="fa-solid fa-hospital text-4xl text-emerald-700"></i>
+                    <span class="flex flex-col leading-tight">
+                        <span class="text-lg font-bold text-emerald-800">Hospital San Rafael</span>
+                        <span class="text-sm font-medium text-emerald-600">Control de Equipos</span>
+                    </span>
+                </a>
+                <div id="menuDesktop" class="hidden md:flex items-center gap-8">
+                    <ul class="flex items-center gap-6 text-slate-700 font-medium">
+                        <li>
+                            <a th:href="@{/}" class="hover:text-emerald-700 flex items-center gap-2 hover:underline underline-offset-4">
+                                <i class="fa-solid fa-house"></i>
+                                Inicio
+                            </a>
+                        </li>
+                        <li>
+                            <a th:href="@{/movimientos/dentro}" class="hover:text-emerald-700 flex items-center gap-2 hover:underline underline-offset-4">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                                Equipos Dentro
+                            </a>
+                        </li>
+                        <li>
+                            <a th:href="@{/equipos}" class="hover:text-emerald-700 hover:underline underline-offset-4">
+                                <i class="fa-solid fa-laptop-medical"></i>
+                                Equipos
+                            </a>
+                        </li>
+                        <li>
+                            <a th:href="@{/movimientos}" class="hover:text-emerald-700 hover:underline underline-offset-4">
+                                <i class="fa-solid fa-list"></i>
+                                Historial
+                            </a>
+                        </li>
+                        <li>
+                            <a th:href="@{/usuarios}" class="hover:text-emerald-700 hover:underline underline-offset-4">
+                                <i class="fa-solid fa-users"></i>
+                                Usuarios
+                            </a>
+                        </li>
+                        <li>
+                            <a th:href="@{/about}" class="hover:text-emerald-700 hover:underline underline-offset-4">
+                                Acerca de
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="flex items-center gap-3 ml-2">
+                        <a th:href="@{/login}" class="inline-flex px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-900 text-white font-semibold transition-all">
+                            Login
+                        </a>
+                        <form th:action="@{/logout}" method="post">
+                            <button type="submit" class="inline-flex px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-900 text-white font-semibold transition-all">
+                                Logout
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+<footer th:fragment="footer" class="fixed bottom-0 left-0 w-screen text-center text-white py-1 bg-emerald-800">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-2 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+        <div class="flex items-center gap-3">
+            <i class="fa-solid fa-hospital text-3xl text-white"></i>
+            <div class="leading-tight">
+                <div class="text-lg font-semibold">Hospital San Rafael</div>
+                <div class="text-sm text-emerald-200">Sistema de Control de Equipos</div>
+            </div>
+        </div>
+        <div>
+            <p>&copy; 2024 Todos los derechos reservados - Hospital San Rafael</p>
+        </div>
+        <div class="flex justify-end gap-4">
+            <span class="text-sm">Bogotá, Colombia</span>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
